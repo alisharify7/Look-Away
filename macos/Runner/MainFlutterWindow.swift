@@ -12,7 +12,7 @@ class MainFlutterWindow: NSWindow {
     RegisterGeneratedPlugins(registry: flutterViewController)
 
     let channel = FlutterMethodChannel(
-      name: "eye_helper/notify", binaryMessenger: flutterViewController.engine.binaryMessenger)
+      name: "look_away/notify", binaryMessenger: flutterViewController.engine.binaryMessenger)
     channel.setMethodCallHandler { call, result in
       let center = UNUserNotificationCenter.current()
       switch call.method {

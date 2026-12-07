@@ -8,7 +8,7 @@
 PRODUCT_NAME = Look Away
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.eyehelper.eyeHelper
+PRODUCT_BUNDLE_IDENTIFIER = com.lookaway.lookAway
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.eyehelper. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 com.lookaway. All rights reserved.

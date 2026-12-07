@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'rules.dart';
 
 // Android: MainActivity.kt + ReminderReceiver.kt. macOS: MainFlutterWindow.swift.
-const _channel = MethodChannel('eye_helper/notify');
+const _channel = MethodChannel('look_away/notify');
 
 // Windows PowerShell 5.1 toast; title/body come in via env vars so no quoting/injection issues.
 const _winToast = r'''

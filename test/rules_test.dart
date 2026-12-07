@@ -1,4 +1,4 @@
-import 'package:eye_helper/rules.dart';
+import 'package:look_away/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

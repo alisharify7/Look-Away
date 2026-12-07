@@ -1,4 +1,4 @@
-package com.eyehelper.eye_helper;
+package com.lookaway.look_away;
 
 import android.app.AlarmManager;
 import android.app.Notification;

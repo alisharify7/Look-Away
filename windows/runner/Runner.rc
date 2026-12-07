@@ -89,12 +89,12 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.eyehelper" "\0"
+            VALUE "CompanyName", "com.lookaway" "\0"
             VALUE "FileDescription", "Look Away" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "eye_helper" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.eyehelper. All rights reserved." "\0"
-            VALUE "OriginalFilename", "eye_helper.exe" "\0"
+            VALUE "InternalName", "look_away" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.lookaway. All rights reserved." "\0"
+            VALUE "OriginalFilename", "look_away.exe" "\0"
             VALUE "ProductName", "Look Away" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

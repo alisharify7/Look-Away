@@ -1,4 +1,4 @@
-package com.eyehelper.eye_helper;
+package com.lookaway.look_away;
 
 import android.Manifest;
 import android.os.Build;
@@ -13,7 +13,7 @@ public class MainActivity extends FlutterActivity {
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
-        new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), "eye_helper/notify")
+        new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), "look_away/notify")
                 .setMethodCallHandler((call, result) -> {
                     switch (call.method) {
                         case "init":
