@@ -32,3 +32,7 @@ Download the `LookAway-macos` artifact from the run, unzip it, then clear the qu
 xattr -dr com.apple.quarantine "Look Away.app"
 open "Look Away.app"
 ```
+
+## License
+
+Look Away is free software, licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
