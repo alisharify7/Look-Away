@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" width="128" alt="Look Away logo"></p>
+
 # Look Away
 
 Reminds you during work to rest your eyes (20-20-20 rule), stretch and drink water.
@@ -22,16 +24,33 @@ Each desktop build must be made on that OS. Linux needs `libnotify` / a notifica
 - Android: the OS repeats the notifications, so they keep coming when the app is closed.
   Android may delay them by a few minutes to save battery.
 
-## Build the macOS app without Xcode
+## Download
 
-Every push runs `.github/workflows/macos.yml` on a GitHub macOS runner, which has Xcode.
-Download the `LookAway-macos` artifact from the run, unzip it, then clear the quarantine flag
-(the app is not signed) and open it:
+Website (Persian): https://alisharify7.github.io/Look-Away/
+
+| Platform | File |
+|----------|------|
+| Windows | [LookAway-windows.zip](https://github.com/alisharify7/Look-Away/releases/latest/download/LookAway-windows.zip) |
+| macOS | [LookAway-macos.zip](https://github.com/alisharify7/Look-Away/releases/latest/download/LookAway-macos.zip) |
+| Linux | [LookAway-linux-x64.tar.gz](https://github.com/alisharify7/Look-Away/releases/latest/download/LookAway-linux-x64.tar.gz) |
+| Android | [LookAway-android.apk](https://github.com/alisharify7/Look-Away/releases/latest/download/LookAway-android.apk) |
+
+The macOS app is not signed. After unzipping, clear the quarantine flag once:
 
 ```sh
 xattr -dr com.apple.quarantine "Look Away.app"
-open "Look Away.app"
 ```
+
+## Releases
+
+`.github/workflows/build.yml` builds all four platforms on GitHub runners on every push to `main`.
+Pushing a version tag also publishes a GitHub release with the files above:
+
+```sh
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+The website lives in `docs/` and is served by GitHub Pages (Settings → Pages → branch `main`, folder `/docs`).
 
 ## License
 

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Look Away | یادآور استراحت چشم، آب و کشش</title>
+  <meta name="description" content="Look Away حین کار یادت می‌اندازد به چشم‌هایت استراحت بدهی (قانون ۲۰-۲۰-۲۰)، آب بنوشی و بدنت را کش بدهی. رایگان و متن‌باز برای ویندوز، مک، لینوکس و اندروید.">
+  <meta property="og:title" content="Look Away | یادآور استراحت چشم">
+  <meta property="og:description" content="یادآور رایگان و متن‌باز برای استراحت چشم، نوشیدن آب و کشش بدن.">
+  <meta property="og:image" content="logo-512.png">
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <style>
+    :root {
+      --bg: #0B1020; --card: #151B2E; --line: #232B45;
+      --accent: #2DD4BF; --text: #E8ECF5; --muted: #98A2BD;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Vazirmatn, Tahoma, sans-serif; line-height: 1.9;
+      background: var(--bg); color: var(--text);
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 20px 0; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+    .brand img { width: 40px; height: 40px; }
+    .gh { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    .gh:hover { color: var(--text); }
+
+    .hero { text-align: center; padding: 56px 0 40px; position: relative; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(600px 300px at 50% 20%, rgba(45,212,191,.18), transparent 70%),
+                  radial-gradient(500px 260px at 70% 60%, rgba(67,56,202,.25), transparent 70%);
+    }
+    .hero img { width: 148px; height: 148px; filter: drop-shadow(0 20px 40px rgba(45,212,191,.25)); }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 18px 0 6px; line-height: 1.4; }
+    .lead { color: var(--muted); font-size: 1.15rem; max-width: 620px; margin: 0 auto 28px; }
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 16px;
+      background: var(--accent); color: var(--bg); font-weight: 800; font-size: 1.05rem; text-decoration: none;
+      transition: transform .15s;
+    }
+    .cta:hover { transform: translateY(-2px); }
+    .cta:focus-visible, .dl a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .sub { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+
+    section { padding: 48px 0; }
+    h2 { font-size: 1.6rem; text-align: center; margin: 0 0 28px; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .feature { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+    .feature .emoji { font-size: 2rem; }
+    .feature h3 { margin: 8px 0 4px; font-size: 1.1rem; }
+    .feature p { margin: 0; color: var(--muted); }
+
+    .dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .dl a {
+      display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 22px; text-decoration: none;
+      background: var(--card); border: 1px solid var(--line); color: var(--text); transition: border-color .15s, transform .15s;
+    }
+    .dl a:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .dl a.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .dl .os { font-size: 1.25rem; font-weight: 800; }
+    .dl .file { color: var(--muted); font-size: .85rem; direction: ltr; text-align: right; }
+    .dl .go { color: var(--accent); font-weight: 700; margin-top: 6px; }
+
+    .notes { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 8px 24px; }
+    .notes details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+    .notes details:last-child { border-bottom: 0; }
+    .notes summary { cursor: pointer; font-weight: 700; }
+    .notes p { color: var(--muted); margin: 10px 0 0; }
+    code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; direction: ltr; }
+    pre { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; overflow-x: auto; text-align: left; margin: 10px 0 0; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); text-align: center; font-size: .9rem; }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#"><img src="logo.svg" alt="">Look Away</a>
+      <a class="gh" href="https://github.com/alisharify7/Look-Away">کد منبع در گیت‌هاب ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <img src="logo.svg" alt="لوگوی Look Away: چشمی که مردمکش یک تایمر است">
+        <h1>به چشم‌هایت استراحت بده</h1>
+        <p class="lead">Look Away حین کار یادت می‌اندازد از مانیتور چشم برداری، آب بنوشی و بدنت را کش بدهی. ساده، رایگان و متن‌باز.</p>
+        <a class="cta" id="cta" href="#download">دانلود رایگان</a>
+        <p class="sub">ویندوز · مک · لینوکس · اندروید</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>چه کار می‌کند؟</h2>
+        <div class="features">
+          <div class="feature">
+            <div class="emoji" aria-hidden="true">👀</div>
+            <h3>قانون ۲۰-۲۰-۲۰</h3>
+            <p>هر ۲۰ دقیقه، ۲۰ ثانیه به چیزی در فاصلهٔ ۶ متری نگاه کن تا چشمت خسته نشود.</p>
+          </div>
+          <div class="feature">
+            <div class="emoji" aria-hidden="true">💧</div>
+            <h3>آب بنوش</h3>
+            <p>هر ۳۰ دقیقه یادآوری می‌کند یک لیوان آب بخوری.</p>
+          </div>
+          <div class="feature">
+            <div class="emoji" aria-hidden="true">🧘</div>
+            <h3>کشش بدن</h3>
+            <p>هر ۴۵ دقیقه بلند شو، شانه‌ها و گردن و کمرت را کش بده.</p>
+          </div>
+          <div class="feature">
+            <div class="emoji" aria-hidden="true">⏰</div>
+            <h3>یادآورهای خودت</h3>
+            <p>یادآور تازه بساز، زمان‌ها را عوض کن یا موقتاً متوقفشان کن. همه‌چیز ذخیره می‌شود.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <h2>دانلود</h2>
+        <div class="dl">
+          <a data-os="windows" href="https://github.com/alisharify7/Look-Away/releases/latest/download/LookAway-windows.zip">
+            <span class="os">ویندوز</span>
+            <span class="file">LookAway-windows.zip</span>
+            <span class="go">دانلود ↓</span>
+          </a>
+          <a data-os="mac" href="https://github.com/alisharify7/Look-Away/releases/latest/download/LookAway-macos.zip">
+            <span class="os">مک</span>
+            <span class="file">LookAway-macos.zip</span>
+            <span class="go">دانلود ↓</span>
+          </a>
+          <a data-os="linux" href="https://github.com/alisharify7/Look-Away/releases/latest/download/LookAway-linux-x64.tar.gz">
+            <span class="os">لینوکس</span>
+            <span class="file">LookAway-linux-x64.tar.gz</span>
+            <span class="go">دانلود ↓</span>
+          </a>
+          <a data-os="android" href="https://github.com/alisharify7/Look-Away/releases/latest/download/LookAway-android.apk">
+            <span class="os">اندروید</span>
+            <span class="file">LookAway-android.apk</span>
+            <span class="go">دانلود ↓</span>
+          </a>
+        </div>
+        <p class="sub" style="text-align:center">همهٔ نسخه‌ها در <a href="https://github.com/alisharify7/Look-Away/releases">صفحهٔ انتشارها</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>راهنمای نصب</h2>
+        <div class="notes">
+          <details>
+            <summary>ویندوز</summary>
+            <p>فایل zip را باز کن و <code>look_away.exe</code> را اجرا کن. اگر ویندوز هشدار SmartScreen داد، روی «More info» و بعد «Run anyway» بزن.</p>
+          </details>
+          <details>
+            <summary>مک</summary>
+            <p>فایل zip را باز کن و <code>Look Away.app</code> را به پوشهٔ Applications بکش. برنامه امضای اپل ندارد، پس یک بار این دستور را در ترمینال بزن:</p>
+            <pre>xattr -dr com.apple.quarantine "/Applications/Look Away.app"</pre>
+          </details>
+          <details>
+            <summary>لینوکس</summary>
+            <p>فایل را باز کن و برنامه را اجرا کن. برای اعلان‌ها به <code>notify-send</code> نیاز است (در گنوم و KDE از قبل نصب است).</p>
+            <pre>tar -xzf LookAway-linux-x64.tar.gz
+./bundle/look_away</pre>
+          </details>
+          <details>
+            <summary>اندروید</summary>
+            <p>فایل apk را باز کن و نصب از منابع ناشناس را اجازه بده. یادآورها حتی وقتی برنامه بسته است هم می‌آیند، ولی اندروید ممکن است برای صرفه‌جویی در باتری چند دقیقه عقب بیندازدشان.</p>
+          </details>
+          <details>
+            <summary>روی دسکتاپ یادآور نمی‌آید؟</summary>
+            <p>روی ویندوز، مک و لینوکس یادآورها با تایمر داخل برنامه کار می‌کنند. برنامه را باز نگه دار (کوچک‌کردن پنجره مشکلی ندارد).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Look Away نرم‌افزار آزاد است و با مجوز
+      <a href="https://github.com/alisharify7/Look-Away/blob/main/LICENSE">GNU GPL v3</a>
+      منتشر شده است.
+    </div>
+  </footer>
+
+  <script>
+    // Highlight the visitor's platform and point the main button straight at its file.
+    const ua = navigator.userAgent;
+    const os = /Android/i.test(ua) ? 'android' : /Win/i.test(ua) ? 'windows'
+      : /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : null;
+    const card = os && document.querySelector(`.dl a[data-os="${os}"]`);
+    if (card) {
+      card.classList.add('mine');
+      const cta = document.getElementById('cta');
+      cta.href = card.href;
+      cta.textContent = `دانلود برای ${card.querySelector('.os').textContent}`;
+    }
+  </script>
+</body>
+</html>

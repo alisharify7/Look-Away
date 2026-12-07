@@ -1,0 +1,81 @@
+# Builds every platform on GitHub runners (macOS needs Xcode, which the Mac runner has).
+# Pushing a tag like v1.0.0 also publishes a GitHub release with all four downloads.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: 3.50.0
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: '${{ env.FLUTTER_VERSION }}' }
+      - run: flutter test
+      - run: flutter build macos --release
+      # ditto keeps the .app bundle's symlinks and permissions intact
+      - run: ditto -c -k --keepParent "build/macos/Build/Products/Release/Look Away.app" LookAway-macos.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: macos, path: LookAway-macos.zip }
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: '${{ env.FLUTTER_VERSION }}' }
+      - run: flutter build windows --release
+      - run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath LookAway-windows.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: LookAway-windows.zip }
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: '${{ env.FLUTTER_VERSION }}' }
+      - run: flutter build linux --release
+      - run: tar -czf LookAway-linux-x64.tar.gz -C build/linux/x64/release bundle
+      - uses: actions/upload-artifact@v4
+        with: { name: linux, path: LookAway-linux-x64.tar.gz }
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: '${{ env.FLUTTER_VERSION }}' }
+      - run: flutter build apk --release
+      - run: cp build/app/outputs/flutter-apk/app-release.apk LookAway-android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: LookAway-android.apk }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows, linux, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { merge-multiple: true }
+      # Fixed file names keep the website's releases/latest/download/... links working.
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            LookAway-macos.zip
+            LookAway-windows.zip
+            LookAway-linux-x64.tar.gz
+            LookAway-android.apk
